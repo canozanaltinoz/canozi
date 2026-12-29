@@ -32,6 +32,7 @@ main{max-width:540px;margin:0 auto;padding:28px 16px 56px}
 .lyr .txt p{margin:0 0 18px}
 .lyr .txt .ln{display:block;white-space:nowrap;width:max-content}
 .lyr .txt p:last-child{margin-bottom:0}
+.kap{display:block;width:184px;height:184px;object-fit:cover;border-radius:24px;border:2px solid var(--gold);margin:0 auto 18px}
 .soon{margin-top:12px;text-align:center;color:var(--gold);font-weight:600;padding:16px;border:1px dashed var(--line);border-radius:20px}
 .lyr .txt .cr{text-align:left;}
 .lyr .cr{color:var(--mute);font-size:13px;margin-top:18px}
@@ -80,7 +81,7 @@ const loadLyr=async()=>{const b=document.querySelector('.lyr .body');if(!b)retur
 const lyr=x=>x.l?`<details class="lyr"><summary><span class="ic" style="background:#241c10">${LY}</span><span>Şarkı sözleri</span><span class="chev" aria-hidden="true">▾</span></summary><div class="txt"><div class="body" data-k="${esc(x.k)}">Yükleniyor…</div><div class="cr">Söz: CanOzi</div></div></details>`:'';
 const yt=x=>'https://youtu.be/'+x.y;
 const top=`<nav class="top"><a href="https://www.youtube.com/@CanOziMusic">${YT}<span>YouTube'da izle</span></a><a href="https://open.spotify.com/artist/4Gic7FfR4SAq6kcoddSbJW">${SP}<span>Spotify'da dinle</span></a></nav>`;
-const song=x=>`${top}<div class="big"><b>${esc(x.t)}</b>${x.h?`<i>${esc(x.h)}</i>`:''}</div>
+const song=x=>`${x.th?`<img class="kap" src="th/${esc(x.k)}.jpg" alt="${esc(x.t)} kapak resmi" width="184" height="184">`:''}<div class="big"><b>${esc(x.t)}</b>${x.h?`<i>${esc(x.h)}</i>`:''}</div>
 ${lyr(x)}
 ${x.y?`<a class="row" href="${esc(yt(x))}"><span class="ic" style="background:#2a0d0d">${YT}</span><span>YouTube'da izle</span></a>`:`<div class="soon">🎧 Yakında YouTube ve Spotify'da</div>`}
 ${x.s?`<a class="row" href="${esc(sp(x))}"><span class="ic" style="background:#0d2416">${SP}</span><span>Spotify'da dinle</span></a>`:''}
