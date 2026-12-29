@@ -1,0 +1,18 @@
+const S = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>CanOzi – Tıklamalar</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0d0b09;color:#f3eadb;font:16px/1.45 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:22px 16px 50px}h1{font-size:22px;margin:0 0 14px;color:#e8c070}h2{font-size:16px;margin:26px 0 8px;color:#e8c070}
+.b{display:flex;gap:8px;flex-wrap:wrap}.b button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #4a3c22;background:none;color:#f3eadb;font:inherit}.b button[aria-pressed=true]{background:#e8c070;color:#14100a;border-color:#e8c070}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #2a2218;white-space:nowrap}th{font-size:13px;color:#b9a988;font-weight:600}th:first-child,td:first-child{text-align:left;white-space:normal;min-width:130px}p{color:#b9a988;font-size:14px}</style></head><body><main><h1>Tıklama sayıları</h1><div class="b" id="b"></div><div id="c"><p>Yükleniyor…</p></div></main><script>
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let A=location.hash.slice(1)||ls.g('sayac')||'';if(location.hash){ls.s('sayac',A);history.replaceState(null,'','/sayac')}
+const c=document.getElementById('c'),b=document.getElementById('b'),esc=s=>String(s).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt()+';');
+const T={ana:'Ana sayfa'};const ad=fetch('/').then(r=>r.text()).then(t=>{for(const m of t.matchAll(/\\{"t": "([^"]+)"[^{}]*?"k": "([^"]+)"/g))T[m[2]]=m[1]}).catch(()=>{});
+const K=[['link','Linkten'],['ic','Siteden'],['yt','YouTube'],['sp','Spotify'],['soz','Sözler'],['bk','Boyalı K.']],N={ig:'Instagram',fb:'Facebook',diger:'Diğer'};
+const tab=(h,r)=>'<div class="w"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+esc(y)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+async function yuk(g){for(const x of b.children)x.setAttribute('aria-pressed',x.dataset.g==g);let r;try{r=await fetch('/sayac/veri?g='+g,{headers:{'X-Anahtar':A}})}catch(e){c.innerHTML='<p>Bağlantı kurulamadı, yeniden dene.</p>';return}
+if(r.status==403){c.innerHTML='<p>Bu sayfa gizli. Sana verilen özel linkle aç.</p>';b.hidden=true;return}if(!r.ok){c.innerHTML='<p>Sayılar şu an alınamadı, birazdan yeniden dene.</p>';return}
+ls.s('sayma','1');await ad;const d=await r.json(),m={};for(const x of d.sarki)(m[x.k]=m[x.k]||{})[x.e]=x.n;
+const t=o=>K.reduce((a,[e])=>a+(o[e]||0),0),s=Object.entries(m).sort((x,y)=>(y[0]=='ana')-(x[0]=='ana')||t(y[1])-t(x[1])).map(([k,o])=>[T[k]||k,...K.map(([e])=>o[e]||0)]);
+c.innerHTML=s.length?'<h2>Şarkılar</h2>'+tab(['Sayfa',...K.map(x=>x[1])],s)+'<h2>Linkten gelenler nereden</h2>'+tab(['Kaynak','Sayı'],d.kaynak.sort((x,y)=>y.n-x.n).map(x=>[N[x.s]||x.s,x.n]))+'<h2>Gün gün (linkten açılma)</h2>'+tab(['Gün','Sayı'],d.gun.map(x=>[x.gun.split('-').reverse().join('.'),x.n]))+'<p>Linkten: sayfa doğrudan linkle açıldı. Siteden: ana sayfadan seçildi. Aynı ziyarette tekrar basmak bir sayılır. Bu sayfayı açtığın tarayıcıdaki kendi tıklamaların sayılmaz.</p>':'<p>Bu dönemde henüz tıklama yok.</p>'}
+for(const [g,n] of [[1,'Bugün'],[7,'7 gün'],[30,'30 gün'],[0,'Tümü']]){const x=document.createElement('button');x.textContent=n;x.dataset.g=g;x.onclick=()=>yuk(g);b.append(x)}yuk(7);
+</script></body></html>`;
+export const onRequestGet = () => new Response(S, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' } });

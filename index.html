@@ -89,8 +89,14 @@ ${x.bk?`<a class="row" href="${esc(x.bk)}"><span class="ic" style="background:#1
 <a class="back" href="#">Tüm şarkılar</a>`;
 const home=()=>`<header><img class="av" alt="CanOzi" src="img/avatar.jpg" width="112" height="112"><img class="sig" alt="CanOzi imzası" src="${SIG}"><p>Sözler benden, müzik hayalimden. Her şarkıda biraz hayat, biraz biz.</p></header>${top}
 <div class="list">${S.map(x=>`<a class="it" href="#${esc(x.k)}">${x.th?`<img src="th/${esc(x.k)}.jpg" alt="" loading="lazy">`:''}<span><b>${esc(x.t)}</b>${x.h?`<i>${esc(x.h)}</i>`:''}</span><span class="ch" aria-hidden="true">›</span></a>`).join('')}</div>`;
+// Isimsiz tiklama sayaci (bkz. functions/sayac)
+let CK='ana',ILK=true;const KAY=/instagram/i.test(document.referrer+navigator.userAgent)?'ig':/facebook|fb\.com|FBAN|FBAV/i.test(document.referrer+navigator.userAgent)?'fb':'diger';const GOR={};
+const say=(k,e)=>{try{const id='s:'+k+':'+e;if(GOR[id])return;GOR[id]=1;try{if(localStorage.getItem('sayma')||sessionStorage.getItem(id))return;sessionStorage.setItem(id,'1')}catch(_){}
+const v=JSON.stringify({k,e,s:KAY});if(!(navigator.sendBeacon&&navigator.sendBeacon('/sayac/t',v)))fetch('/sayac/t',{method:'POST',body:v,keepalive:true}).catch(()=>{})}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a)return;const h=a.hostname,o=/youtu/.test(h)?'yt':/spotify/.test(h)?'sp':/boyalikelimeler/.test(h)?'bk':'';if(o)say(a.closest('.top')?'ana':CK,o)},true);
+document.addEventListener('toggle',e=>{if(e.target.open&&e.target.classList&&e.target.classList.contains('lyr'))say(CK,'soz')},true);
 const app=document.getElementById('app');
-const go=()=>{if(location.hash==='#her-telde-bahar'){history.replaceState(null,'','#her-telinde-bahar')}const k=location.hash.slice(1);const x=S.find(s=>s.k===k);app.innerHTML=x?song(x):home();if(x)loadLyr();document.title=x?x.t+' – CanOzi':'CanOzi – Şarkılar';scrollTo(0,0)};
+const go=()=>{if(location.hash==='#her-telde-bahar'){history.replaceState(null,'','#her-telinde-bahar')}const k=location.hash.slice(1);const x=S.find(s=>s.k===k);app.innerHTML=x?song(x):home();if(x)loadLyr();document.title=x?x.t+' – CanOzi':'CanOzi – Şarkılar';scrollTo(0,0);CK=x?x.k:'ana';say(CK,ILK?'link':'ic');ILK=false};
 addEventListener('hashchange',go);go();
 for(const ev of ['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('.lyr .txt')||(ev==='copy'&&getSelection().anchorNode&&getSelection().anchorNode.parentElement&&getSelection().anchorNode.parentElement.closest('.lyr .txt')))e.preventDefault()});
 }
