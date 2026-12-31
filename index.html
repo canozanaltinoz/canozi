@@ -43,7 +43,7 @@ main{max-width:540px;margin:0 auto;padding:28px 16px 56px}
 .row span:last-child{flex:1;text-align:center;padding-right:56px}
 .back{display:block;text-align:center;color:var(--gold);font-weight:600;margin-top:26px;padding:12px}
 header{text-align:center}
-.av{width:112px;height:112px;border-radius:22px;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto}
+.av{width:152px;height:152px;border-radius:28px;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto}
 .sig{display:block;width:130px;max-width:45%;margin:10px auto 2px}
 header p{color:var(--mute);margin:0 auto 6px;max-width:34ch;font-size:15px}
 .list{display:grid;gap:10px;margin-top:20px}
@@ -88,7 +88,7 @@ ${x.s?`<a class="row" href="${esc(sp(x))}"><span class="ic" style="background:#0
 ${x.am?`<a class="row" href="${esc(x.am)}"><span class="ic" style="background:#2a0d14">${AM}</span><span>Apple Music'te dinle</span></a>`:''}
 ${x.bk?`<a class="row" href="${esc(x.bk)}"><span class="ic" style="background:#141110"><img src="img/bk.png" alt="" width="44" height="44"></span><span>Boyalı Kelimeler'de oku</span></a>`:''}
 <a class="back" href="#">Tüm şarkılar</a>`;
-const home=()=>`<header><img class="av" alt="CanOzi" src="img/avatar.jpg" width="112" height="112"><img class="sig" alt="CanOzi imzası" src="${SIG}"><p>Sözler benden, müzik hayalimden. Her şarkıda biraz hayat, biraz biz.</p></header>${top}
+const home=()=>`<header><img class="av" alt="CanOzi" src="img/avatar.jpg" width="152" height="152"><img class="sig" alt="CanOzi imzası" src="${SIG}"><p>Sözler benden, müzik hayalimden. Her şarkıda biraz hayat, biraz biz.</p></header>${top}
 <div class="list">${S.map(x=>`<a class="it" href="#${esc(x.k)}">${x.th?`<img src="th/${esc(x.k)}.jpg" alt="" loading="lazy">`:''}<span><b>${esc(x.t)}</b>${x.h?`<i>${esc(x.h)}</i>`:''}</span><span class="ch" aria-hidden="true">›</span></a>`).join('')}</div>`;
 // Isimsiz tiklama sayaci (bkz. functions/sayac)
 let CK='ana',ILK=true;const KAY=/instagram/i.test(document.referrer+navigator.userAgent)?'ig':/facebook|fb\.com|FBAN|FBAV/i.test(document.referrer+navigator.userAgent)?'fb':'diger';const GOR={};
