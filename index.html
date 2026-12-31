@@ -80,7 +80,7 @@ const LC={};
 const loadLyr=async()=>{const b=document.querySelector('.lyr .body');if(!b)return;const k=b.dataset.k;try{if(!LC[k]){const r=await fetch('sozler/'+k+'.txt',{cache:'no-cache'});if(!r.ok)throw 0;LC[k]=await r.text()}b.innerHTML=fmt(LC[k])}catch(e){b.textContent='Sözler yüklenemedi.'}fit()};
 const lyr=x=>x.l?`<details class="lyr"><summary><span class="ic" style="background:#241c10">${LY}</span><span>Şarkı sözleri</span><span class="chev" aria-hidden="true">▾</span></summary><div class="txt"><div class="body" data-k="${esc(x.k)}">Yükleniyor…</div><div class="cr">Söz: CanOzi</div></div></details>`:'';
 const yt=x=>'https://youtu.be/'+x.y;
-const top=`<nav class="top"><a href="https://www.youtube.com/@CanOziMusic">${YT}<span>YouTube'da izle</span></a><a href="https://open.spotify.com/playlist/2NTuNCU4RXXHqmb60Frm1C">${SP}<span>Spotify'da dinle</span></a></nav>`;
+const top=`<nav class="top"><a href="https://www.youtube.com/playlist?list=PLaqYzAKpdVkI">${YT}<span>YouTube'da izle</span></a><a href="https://open.spotify.com/playlist/2NTuNCU4RXXHqmb60Frm1C">${SP}<span>Spotify'da dinle</span></a></nav>`;
 const song=x=>`${x.th?`<img class="kap" src="th/${esc(x.k)}.jpg" alt="${esc(x.t)} kapak resmi" width="184" height="184">`:''}<div class="big"><b>${esc(x.t)}</b>${x.h?`<i>${esc(x.h)}</i>`:''}</div>
 ${lyr(x)}
 ${x.y?`<a class="row" href="${esc(yt(x))}"><span class="ic" style="background:#2a0d0d">${YT}</span><span>YouTube'da izle</span></a>`:`<div class="soon">🎧 Yakında YouTube ve Spotify'da</div>`}
