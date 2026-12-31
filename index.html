@@ -55,9 +55,14 @@ header p{color:var(--mute);margin:0 auto 6px;max-width:34ch;font-size:15px}
 .it b{display:block;font-size:16px;line-height:1.25}
 .it i{display:block;font-style:normal;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 footer{text-align:center;color:var(--mute);font-size:12px;margin-top:34px}
+footer p{margin:0 0 4px;text-wrap:balance}
+footer .tel{color:var(--ink);font-size:13px;font-weight:600}
+footer a{color:var(--gold);display:inline-block;padding:10px 4px}
 </style>
 <div id="app"></div>
-<footer>© CanOzi · Söz: CanOzi · Müzik: Yapay zeka ve CanOzi · Vokal: Yapay zeka</footer>
+<footer><p class="tel">© <span id="yil">2026</span> CanOzi · Şarkı sözlerinin tüm hakları saklıdır.</p>
+<p>Söz: CanOzi · Müzik: Yapay zeka ve CanOzi · Vokal: Yapay zeka</p>
+<p>İzin için: <a href="https://www.instagram.com/canozi.music">@canozi.music</a></p></footer>
 </main>
 <script>
 {
@@ -96,7 +101,7 @@ const say=(k,e)=>{try{const id='s:'+k+':'+e;if(GOR[id])return;GOR[id]=1;try{if(l
 const v=JSON.stringify({k,e,s:KAY});if(!(navigator.sendBeacon&&navigator.sendBeacon('/sayac/t',v)))fetch('/sayac/t',{method:'POST',body:v,keepalive:true}).catch(()=>{})}catch(_){}};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a)return;const h=a.hostname,o=/youtu/.test(h)?'yt':/spotify/.test(h)?'sp':/boyalikelimeler/.test(h)?'bk':'';if(o)say(a.closest('.top')?'ana':CK,o)},true);
 document.addEventListener('toggle',e=>{if(e.target.open&&e.target.classList&&e.target.classList.contains('lyr'))say(CK,'soz')},true);
-const app=document.getElementById('app');
+const app=document.getElementById('app');{const y=new Date().getFullYear();if(y>2026)document.getElementById('yil').textContent='2026–'+y}
 const go=()=>{if(location.hash==='#her-telde-bahar'){history.replaceState(null,'','#her-telinde-bahar')}const k=location.hash.slice(1);const x=S.find(s=>s.k===k);app.innerHTML=x?song(x):home();if(x)loadLyr();document.title=x?x.t+' – CanOzi':'CanOzi – Şarkılar';scrollTo(0,0);CK=x?x.k:'ana';say(CK,ILK?'link':'ic');ILK=false};
 addEventListener('hashchange',go);go();
 for(const ev of ['copy','cut','contextmenu','selectstart','dragstart'])document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('.lyr .txt')||(ev==='copy'&&getSelection().anchorNode&&getSelection().anchorNode.parentElement&&getSelection().anchorNode.parentElement.closest('.lyr .txt')))e.preventDefault()});
