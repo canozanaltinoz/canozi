@@ -96,14 +96,14 @@ const say=(k,e)=>{try{const id='s:'+k+':'+e;if(GOR[id])return;GOR[id]=1;try{if(l
 const v=JSON.stringify({k,e,s:KAY});if(!(navigator.sendBeacon&&navigator.sendBeacon('/sayac/t',v)))fetch('/sayac/t',{method:'POST',body:v,keepalive:true}).catch(()=>{})}catch(_){}};
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a)return;const h=a.hostname,o=/youtu/.test(h)?'yt':/spotify/.test(h)?'sp':/boyalikelimeler/.test(h)?'bk':'';if(o)say(a.closest('.top')?'ana':CK,o)},true);
 document.addEventListener('toggle',e=>{if(e.target.open&&e.target.classList&&e.target.classList.contains('lyr'))say(CK,'soz')},true);
-// Instagram/Facebook ici tarayicida YouTube'u uygulamada ac (Android: acik, 31.12.2026'da denendi; iPhone: simdilik yalniz ?dene=1 ile)
+// Instagram/Facebook ici tarayicida YouTube ve Spotify'i uygulamada ac (Android: acik, 31.12.2026'da denendi; iPhone: simdilik yalniz ?dene=1 ile)
 const DENE=/[?&]dene=1/.test(location.search);
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');if(!a||!/youtu/.test(a.hostname))return;const U=navigator.userAgent;if(!/instagram|FBAN|FBAV/i.test(U))return;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="http"]');const sf=a&&a.hostname==='open.spotify.com';if(!a||!sf&&!/youtu/.test(a.hostname))return;const U=navigator.userAgent;if(!/instagram|FBAN|FBAV/i.test(U))return;
 const w=a.href,an=/android/i.test(U),io=/iphone|ipad|ipod/i.test(U);if(!an&&!(io&&DENE))return;e.preventDefault();
 let git=false;const g=()=>{if(document.visibilityState==='hidden')git=true};document.addEventListener('visibilitychange',g);addEventListener('pagehide',()=>git=true,{once:true});
 setTimeout(()=>{document.removeEventListener('visibilitychange',g);if(!git)location.href=w},an?5000:1800);
 const y=w.replace(/^https?:\/\/youtu\.be\//,'https://www.youtube.com/watch?v=').replace(/^https?:\/\//,'');
-location.href=an?'intent://'+y+'#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url='+encodeURIComponent(w)+';end':'youtube://'+y},true);
+location.href=an?'intent://'+y+'#Intent;scheme=https;package='+(sf?'com.spotify.music':'com.google.android.youtube')+';S.browser_fallback_url='+encodeURIComponent(w)+';end':sf?y.replace('open.spotify.com/','spotify://'):'youtube://'+y},true);
 const app=document.getElementById('app');
 const go=()=>{if(location.hash==='#her-telde-bahar'){history.replaceState(null,'','#her-telinde-bahar')}const k=location.hash.slice(1);const x=S.find(s=>s.k===k);app.innerHTML=x?song(x):home();if(x)loadLyr();document.title=x?x.t+' – CanOzi':'CanOzi – Şarkılar';scrollTo(0,0);CK=x?x.k:'ana';say(CK,ILK?'link':'ic');ILK=false};
 addEventListener('hashchange',go);go();
